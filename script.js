@@ -17,7 +17,7 @@ $("#projGrid").innerHTML=projects.map((p,i)=>`<article class="project"><span cla
 $("#dsaGrid").innerHTML=dsa.map(d=>`<span class="topic">${d[0]}</span>`).join("");
 
 
-const LC={solved:46,streak:5,start:"2026-10-01"};
+const LC={solved:66,streak:25,start:"2026-10-01"};
 const days=Math.max(1,Math.floor((Date.now()-new Date(LC.start+"T00:00:00"))/864e5)+1);
 const target={"st-solved":LC.solved,"st-streak":LC.streak,"st-days":days};
 const countUp=()=>Object.entries(target).forEach(([id,n])=>{const el=$("#"+id);let i=0;const t=setInterval(()=>{el.textContent=i;if(i>=n)clearInterval(t);i++},n?Math.min(120,700/n):0)});
