@@ -10,17 +10,16 @@ const projects=[
  {t:"Crop Recommendation ML Project",d:"A machine learning project that uses agricultural data to recommend suitable crops based on input parameters.",tech:["Python","Pandas","NumPy","Scikit-learn","Machine Learning"],links:[["GitHub","https://github.com/AnkushChandra31/SmartCropRecommendationSystem"]]},
  {t:"PROJECT AETHER",d:"An in-development project currently being built and refined.",tech:["In Development"],status:"IN DEVELOPMENT"}
 ];
-const dsa=[["Arrays",""],["Strings",""],["Stack",""],["Queue",""],["Linked List",""],["Searching","🔍"],["Sorting",""],["Problem Solving",""]];
+const dsa=["Array","String","Dynamic Programming","Backtracking","Hash Table","Math","Binary Search","Two Pointers"];
 
 const $=s=>document.querySelector(s);
 $("#skillGrid").innerHTML=skills.map((g,i)=>`<article class="capability"><span class="capability-number">0${i+1}</span><h3>${g.t}</h3><div class="chips">${g.s.map(x=>`<span class="chip">${x}</span>`).join("")}</div></article>`).join("");
 $("#projGrid").innerHTML=projects.map((p,i)=>`<article class="project"><span class="project-index">0${i+1}</span><h3>${p.t}</h3><p>${p.d}</p>${p.status?`<span class="project-status">${p.status}</span>`:p.links.map(l=>`<a class="project-link" aria-label="View ${p.t} on ${l[0]}" href="${l[1]}" target="_blank" rel="noopener">↗</a>`).join("")}</article>`).join("");
-$("#dsaGrid").innerHTML=dsa.map(d=>`<span class="topic">${d[0]}</span>`).join("");
+$("#dsaGrid").innerHTML=dsa.map(topic=>`<span class="topic">${topic}</span>`).join("");
 
 
-const LC={solved:66,streak:25,start:"2026-10-01"};
-const days=Math.max(1,Math.floor((Date.now()-new Date(LC.start+"T00:00:00"))/864e5)+1);
-const target={"st-solved":LC.solved,"st-streak":LC.streak,"st-days":days};
+const LC={solved:72,medium:31,streak:38};
+const target={"st-solved":LC.solved,"st-medium":LC.medium,"st-streak":LC.streak};
 const countUp=()=>Object.entries(target).forEach(([id,n])=>{const el=$("#"+id);let i=0;const t=setInterval(()=>{el.textContent=i;if(i>=n)clearInterval(t);i++},n?Math.min(120,700/n):0)});
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){countUp();o.disconnect()}}).observe($(".stats"));
 
